@@ -62,7 +62,7 @@ Ortsveränderliche Geräte werden nach DIN VDE 0701-0702 geprüft. Das ist ein e
 | Anlagen in „Räumen und Anlagen besonderer Art“ (DIN VDE 0100 Gruppe 700) | 1 Jahr | auf ordnungsgemäßen Zustand | Elektrofachkraft |
 | RCD in stationären Anlagen | 6 Monate | Betätigen der Prüftaste | Benutzer |
 
-Die Fristen sind Richtwerte. Der Unternehmer legt sie über die Gefährdungsbeurteilung fest und kann sie verlängern oder verkürzen.
+Die Fristen sind Richtwerte. Der Unternehmer legt sie über die Gefährdungsbeurteilung fest und kann sie verlängern oder verkürzen. Ein Muster dafür steht im Zusatz „Gefährdungsbeurteilung elektrische Anlagen und Arbeitsmittel“ ([Muster](Gefaehrdungsbeurteilung_Elektro_Buero.md), [Formular](Gefaehrdungsbeurteilung_Elektro_Formular.md)).
 
 > ⚠ prüfen: Bäder fallen formal unter Gruppe 700 (DIN VDE 0100-701). Ob für das Bad einer als Arbeitsstätte genutzten Wohnung 1 Jahr anzusetzen ist, entscheidet die Gefährdungsbeurteilung.
 

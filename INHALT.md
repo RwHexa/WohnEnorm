@@ -64,6 +64,8 @@ Kapitelvorlage für neue Kapitel: [_vorlage_kapitel.md](_vorlage_kapitel.md)
 |---|---|---|
 | Wiederkehrende Prüfung ortsfester elektrischer Anlagen in Wohnungen (DGUV V3 / DIN VDE 0105-100) | [md](zusatz/DGUV-V3_Pruefung_Wohnung.md) | [PDF](zusatz/DGUV-V3_Pruefung_Wohnung.pdf) |
 | Prüfprotokoll Wohnung (Formular zum Ausdrucken) | [md](zusatz/DGUV-V3_Pruefprotokoll_Wohnung.md) | [PDF](zusatz/DGUV-V3_Pruefprotokoll_Wohnung.pdf) |
+| Gefährdungsbeurteilung elektrische Anlagen und Arbeitsmittel – Muster Büro (gewerbliche Nutzung, auch Praxis/Büro in einer Wohnung) | [md](zusatz/Gefaehrdungsbeurteilung_Elektro_Buero.md) | [PDF](zusatz/Gefaehrdungsbeurteilung_Elektro_Buero.pdf) |
+| Gefährdungsbeurteilung – Leerformular | [md](zusatz/Gefaehrdungsbeurteilung_Elektro_Formular.md) | [PDF](zusatz/Gefaehrdungsbeurteilung_Elektro_Formular.pdf) |
 
 ---
 

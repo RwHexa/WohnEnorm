@@ -29,12 +29,39 @@ table { break-inside: avoid; }
 .absender img { width: 15mm; height: 15mm; }
 """
 
+ABSENDER_CSS = """
+.absender { display: flex; align-items: center; gap: 10px; margin-top: 14px;
+            padding-top: 8px; border-top: 1px solid #c9d3dc; font-size: 9.5pt;
+            color: #0b3d63; break-inside: avoid; }
+.absender img { width: 15mm; height: 15mm; }
+"""
+
+GBU_MUSTER_CSS = ABSENDER_CSS + """
+@page { size: A4 landscape; margin: 14mm 14mm 16mm 14mm; }
+body { font-size: 9.6pt; }
+table { font-size: 8.6pt; }
+"""
+
+GBU_FORMULAR_CSS = PROTOKOLL_CSS + """
+@page { size: A4 landscape; }
+h2 + table td { height: 13mm; vertical-align: top; }
+h2 + table td:nth-child(1) { width: 4%; }
+h2 + table td:nth-child(2) { width: 17%; }
+h2 + table td:nth-child(3), h2 + table td:nth-child(4) { width: 25%; }
+h2 + table td:nth-child(5) { width: 9%; white-space: nowrap; }
+h2 + table td:nth-child(6) { width: 8%; }
+"""
+
 DOKUMENTE = [
     # (Markdown, Fußzeile, zusätzliches CSS)
     ("DGUV-V3_Pruefung_Wohnung.md",
      "Wiederkehrende Prüfung ortsfester Anlagen in Wohnungen - RwTec", ""),
     ("DGUV-V3_Pruefprotokoll_Wohnung.md",
      "Prüfprotokoll Wohnung - DGUV V3 / DIN VDE 0105-100 - Protokoll-Nr. ________", PROTOKOLL_CSS),
+    ("Gefaehrdungsbeurteilung_Elektro_Buero.md",
+     "Gefährdungsbeurteilung elektrische Anlagen und Arbeitsmittel - Muster Büro - RwTec", GBU_MUSTER_CSS),
+    ("Gefaehrdungsbeurteilung_Elektro_Formular.md",
+     "Gefährdungsbeurteilung elektrische Anlagen und Arbeitsmittel - Formular - RwTec", GBU_FORMULAR_CSS),
 ]
 
 

@@ -17,6 +17,8 @@ Ein Fach- und Nachschlagewerk für **Elektrofachkräfte und Planer**. Es stellt 
 |---|---|
 | Wiederkehrende Prüfung ortsfester elektrischer Anlagen in Wohnungen – nach DGUV Vorschrift 3 und DIN VDE 0105-100: was und wie zu prüfen ist | [DGUV-V3_Pruefung_Wohnung.pdf](zusatz/DGUV-V3_Pruefung_Wohnung.pdf) |
 | Prüfprotokoll Wohnung – Formular zum Ausdrucken (4 Seiten) | [DGUV-V3_Pruefprotokoll_Wohnung.pdf](zusatz/DGUV-V3_Pruefprotokoll_Wohnung.pdf) |
+| Gefährdungsbeurteilung elektrische Anlagen und Arbeitsmittel – Muster für ein Büro (nur gewerbliche Nutzung, auch Praxis oder Büro in einer Wohnung) | [Gefaehrdungsbeurteilung_Elektro_Buero.pdf](zusatz/Gefaehrdungsbeurteilung_Elektro_Buero.pdf) |
+| Gefährdungsbeurteilung – Leerformular (Querformat) | [Gefaehrdungsbeurteilung_Elektro_Formular.pdf](zusatz/Gefaehrdungsbeurteilung_Elektro_Formular.pdf) |
 
 ## Geltungsbereich
 
