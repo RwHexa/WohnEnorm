@@ -55,6 +55,8 @@ I_r = Tabellenwert für die Verlegeart (30 °C). Tabellen → [AH-B](AH-B_bemess
 
 Ausgangslage: neuer Steckdosenstromkreis, 1,5 mm² Cu, 14 m, 2 belastete Adern.
 
+Die ausführliche Herleitung mit dem Nachweis für B13 (Überlast und Abschaltbedingung) steht im Zusatzdokument [Absicherung15Norm.pdf](https://github.com/RwHexa/WohnEnorm/blob/main/AbsichNorm15/Absicherung15Norm.pdf).
+
 **Fall B16 – wann noch zulässig:**
 
 | Verlegeart | I_z (30 °C) | Ergebnis |
@@ -90,3 +92,4 @@ Alte Leitungen ohne Schutzleiter → [E2](E2_altanlagen.md). Bei Erhöhung des L
 
 - Überstromschutz → [C5.3](C05_3_ueberstromschutz.md)
 - Tabellen → [AH-B](AH-B_bemessungstabellen.md)
+- Rechenbeispiel 1,5 mm² / 14 m / B13 → [AbsichNorm15/Absicherung15Norm.pdf](https://github.com/RwHexa/WohnEnorm/blob/main/AbsichNorm15/Absicherung15Norm.pdf)

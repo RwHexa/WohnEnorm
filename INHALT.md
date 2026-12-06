@@ -66,6 +66,7 @@ Kapitelvorlage für neue Kapitel: [_vorlage_kapitel.md](_vorlage_kapitel.md)
 | Prüfprotokoll Wohnung (Formular zum Ausdrucken) | [md](zusatz/DGUV-V3_Pruefprotokoll_Wohnung.md) | [PDF](zusatz/DGUV-V3_Pruefprotokoll_Wohnung.pdf) |
 | Gefährdungsbeurteilung elektrische Anlagen und Arbeitsmittel – Muster Büro (gewerbliche Nutzung, auch Praxis/Büro in einer Wohnung) | [md](zusatz/Gefaehrdungsbeurteilung_Elektro_Buero.md) | [PDF](zusatz/Gefaehrdungsbeurteilung_Elektro_Buero.pdf) |
 | Gefährdungsbeurteilung – Leerformular | [md](zusatz/Gefaehrdungsbeurteilung_Elektro_Formular.md) | [PDF](zusatz/Gefaehrdungsbeurteilung_Elektro_Formular.pdf) |
+| Absicherung nach Normen – Rechenbeispiel 1,5 mm², 14 m, LS 13 A gegen 16 A (Herleitung zu C6) | [docx](AbsichNorm15/Absicherung15Norm.docx) | [PDF](AbsichNorm15/Absicherung15Norm.pdf) |
 
 ---
 

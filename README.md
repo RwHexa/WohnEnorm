@@ -19,6 +19,7 @@ Ein Fach- und Nachschlagewerk für **Elektrofachkräfte und Planer**. Es stellt 
 | Prüfprotokoll Wohnung – Formular zum Ausdrucken (4 Seiten) | [DGUV-V3_Pruefprotokoll_Wohnung.pdf](zusatz/DGUV-V3_Pruefprotokoll_Wohnung.pdf) |
 | Gefährdungsbeurteilung elektrische Anlagen und Arbeitsmittel – Muster für ein Büro (nur gewerbliche Nutzung, auch Praxis oder Büro in einer Wohnung) | [Gefaehrdungsbeurteilung_Elektro_Buero.pdf](zusatz/Gefaehrdungsbeurteilung_Elektro_Buero.pdf) |
 | Gefährdungsbeurteilung – Leerformular (Querformat) | [Gefaehrdungsbeurteilung_Elektro_Formular.pdf](zusatz/Gefaehrdungsbeurteilung_Elektro_Formular.pdf) |
+| Absicherung nach Normen – Rechenbeispiel 1,5 mm², 14 m, LS 13 A gegen 16 A; Eingriffsarten im Bestand | [Absicherung15Norm.pdf](AbsichNorm15/Absicherung15Norm.pdf) · [.docx](AbsichNorm15/Absicherung15Norm.docx) |
 
 ## Geltungsbereich
 
