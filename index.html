@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leiterquerschnitt, Schutzeinrichtung &amp; Leitungslänge</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.4rem; margin: 0; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.preset-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    button.preset-btn:hover { border-color: var(--accent); }
+    button.preset-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 335px 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 {
+      font-size: 1.02rem;
+      margin: 0 0 12px 0;
+      color: var(--accent);
+    }
+    .section-sep {
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+      padding-top: 12px;
+    }
+    .control { margin-bottom: 12px; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .control label strong { color: var(--text); }
+    select, input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+    }
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 72px;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Grundsatz-Banner */
+    .principle-card {
+      background: linear-gradient(135deg, rgba(38, 51, 72, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--ok);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .principle-card.bad { border-left-color: var(--bad); }
+    .principle-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .principle-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+    }
+    .formula-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 145px;
+      flex: 1;
+    }
+    .formula-box .sym { font-size: 0.78rem; color: var(--muted); }
+    .formula-box .val { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+    .formula-op {
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 0 4px;
+    }
+    .op-ok { color: var(--ok); }
+    .op-bad { color: var(--bad); }
+    .principle-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 9px;
+      text-align: center;
+    }
+
+    .svg-wrap {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 740px) { .tri-grid { grid-template-columns: 1fr; } }
+    .check-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--ok);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .check-card.warn { border-top-color: var(--warn); }
+    .check-card.bad { border-top-color: var(--bad); }
+    .check-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .check-main {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .check-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.ok { background: rgba(34,197,94,0.18); color: var(--ok); }
+    .badge.warn { background: rgba(245,158,11,0.2); color: var(--warn); }
+    .badge.bad { background: rgba(239,68,68,0.18); color: var(--bad); }
+    .badge.chosen { background: rgba(56,189,248,0.2); color: var(--accent); border: 1px solid var(--accent); }
+
+    .limit-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.87rem;
+    }
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    table.matrix th, table.matrix td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.matrix th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.matrix tr.selected-row { background: rgba(56, 189, 248, 0.09); }
+    .note { font-size: 0.79rem; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Leitungsauslegung nach dem Grundsatz I<sub>B</sub> &le; I<sub>N</sub> &le; I<sub>Z</sub>'</h1>
+      <div class="subtitle">Inkl. Leitungslänge, Spannungsfall (DIN 18015-1) und Kurzschluss-Schleifenimpedanz (DIN VDE 0100-410 / -600)</div>
+    </div>
+    <div class="presets">
+      <button class="preset-btn active" onclick="loadPreset('buch', this)">📘 Lehrbuch (Seite 6)</button>
+      <button class="preset-btn" onclick="loadPreset('b13', this)">🏠 Wohnung: B13 (14 m)</button>
+      <button class="preset-btn" onclick="loadPreset('b16', this)">⚡ Wohnung: B16 (14 m)</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Linke Spalte: Eingaben -->
+    <div class="card">
+      <h2>1. Stromkreis &amp; Verlegung</h2>
+
+      <div class="control">
+        <label>Betriebsstrom Verbraucher I<sub>B</sub> <strong id="lbl-ib">16 A</strong></label>
+        <div class="range-row">
+          <input type="range" id="ib-range" min="1" max="25" step="0.5" value="16" oninput="syncIb(this.value)" />
+          <input type="number" id="ib-num" min="1" max="32" step="0.5" value="16" oninput="syncIb(this.value)" />
+        </div>
+      </div>
+
+      <div class="control">
+        <label>Nennstrom Schutzeinrichtung I<sub>N</sub> <strong id="lbl-in">16 A</strong></label>
+        <select id="in-val" onchange="update()">
+          <option value="10">10 A</option>
+          <option value="13">13 A</option>
+          <option value="16" selected>16 A</option>
+          <option value="20">20 A</option>
+          <option value="25">25 A</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label>Schutzcharakteristik <strong id="lbl-prot">gL / gG</strong></label>
+        <select id="prot" onchange="update()">
+          <option value="gL" selected>Schmelzsicherung gL / gG (0,4 s)</option>
+          <option value="B">LS-Schalter Typ B (Iₐ = 5 × Iₙ)</option>
+          <option value="C">LS-Schalter Typ C (Iₐ = 10 × Iₙ)</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label>System / belastete Adern <strong id="lbl-adern">3 Adern (400 V)</strong></label>
+        <select id="adern" onchange="update()">
+          <option value="2">2 belastete Adern (1-phasig, 230 V)</option>
+          <option value="3" selected>3 belastete Adern (3-phasig, 400 V)</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label>Verlegeart (Tabelle 7) <strong id="lbl-verlege">B2</strong></label>
+        <select id="verlege" onchange="update()">
+          <option value="A2">A2 – Rohr in wärmegedämmter Wand</option>
+          <option value="B2" selected>B2 – Rohr auf/in Mauerwerk</option>
+          <option value="C">C – Direkt unter/auf Putz</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label>Umgebungstemperatur (F<sub>1</sub>) <strong id="lbl-temp">25 °C</strong></label>
+        <select id="temp" onchange="update()">
+          <option value="20">20 °C (F₁ = 1,12)</option>
+          <option value="25" selected>25 °C (F₁ = 1,06)</option>
+          <option value="30">30 °C (F₁ = 1,00)</option>
+          <option value="35">35 °C (F₁ = 0,94)</option>
+          <option value="40">40 °C (F₁ = 0,87)</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label>Häufung (F<sub>2</sub>) <strong id="lbl-haeuf">3 Leitungen</strong></label>
+        <select id="haeuf" onchange="update()">
+          <option value="1">1 Leitung – keine Häufung (F₂ = 1,00)</option>
+          <option value="2">2 Leitungen (F₂ = 0,80)</option>
+          <option value="3" selected>3 Leitungen (F₂ = 0,70)</option>
+          <option value="4">4 Leitungen (F₂ = 0,65)</option>
+        </select>
+      </div>
+
+      <div class="section-sep">
+        <h2>2. Länge &amp; Netzbedingungen</h2>
+
+        <div class="control">
+          <label>Leitungslänge l (ab Verteiler) <strong id="lbl-len">20 m</strong></label>
+          <div class="range-row">
+            <input type="range" id="len-range" min="1" max="120" value="20" oninput="syncLen(this.value)" />
+            <input type="number" id="len-num" min="1" max="250" value="20" oninput="syncLen(this.value)" />
+          </div>
+        </div>
+
+        <div class="control">
+          <label>Spannungsfall Steigleitung (vor Verteiler) <strong id="lbl-duvor">0,5 %</strong></label>
+          <input type="range" id="duvor" min="0" max="1.5" step="0.1" value="0.5" oninput="update()" />
+        </div>
+
+        <div class="control">
+          <label>Vorimpedanz Z<sub>Vor</sub> am Verteiler <strong id="lbl-zvor">0,50 &Omega;</strong></label>
+          <input type="range" id="zvor" min="0.1" max="1.5" step="0.05" value="0.50" oninput="update()" />
+        </div>
+      </div>
+
+      <div class="note">
+        Tipp: Stelle <strong>I<sub>B</sub></strong> testweise kleiner als <strong>I<sub>N</sub></strong> (z. B. I<sub>B</sub> = 10 A bei B13), dann wird das klassische <em>I<sub>B</sub> &lt; I<sub>N</sub> &lt; I<sub>Z</sub></em> direkt sichtbar!
+      </div>
+    </div>
+
+    <!-- Rechte Spalte: Ergebnisse -->
+    <div class="card">
+      <h2>3. Grundsatz-Prüfung, Schaltbild &amp; Auswertung</h2>
+
+      <!-- Prominentes Grundsatz-Banner -->
+      <div class="principle-card" id="principle-card">
+        <div class="principle-head">
+          <div class="principle-title">Goldener Grundsatz (Überlastschutz): &nbsp; I<sub>B</sub> &le; I<sub>N</sub> &le; I<sub>Z</sub>' &nbsp; <span style="font-weight:400;color:var(--muted);font-size:0.82rem">(umgangssprachlich I<sub>B</sub> &lt; I<sub>N</sub> &lt; I<sub>Z</sub>)</span></div>
+          <div id="principle-badge"><span class="badge ok">Grundsatz erfüllt</span></div>
+        </div>
+        <div class="formula-row">
+          <div class="formula-box">
+            <div class="sym">Betriebsstrom I<sub>B</sub></div>
+            <div class="val" id="p-ib" style="color:#f59e0b;">16,0 A</div>
+          </div>
+          <div class="formula-op op-ok" id="op-1">&le;</div>
+          <div class="formula-box">
+            <div class="sym">Schutzeinrichtung I<sub>N</sub></div>
+            <div class="val" id="p-in" style="color:#38bdf8;">16 A</div>
+          </div>
+          <div class="formula-op op-ok" id="op-2">&le;</div>
+          <div class="formula-box">
+            <div class="sym">Belastbarkeit Leitung I<sub>Z</sub>'</div>
+            <div class="val" id="p-iz" style="color:#22c55e;">20,0 A</div>
+          </div>
+        </div>
+        <div class="principle-sub" id="principle-sub">
+          Der Verbraucherstrom (I<sub>B</sub>) überlastet die Sicherung (I<sub>N</sub>) nicht, und die Sicherung schützt die Leitung (I<sub>Z</sub>') sicher vor Überhitzung.
+        </div>
+      </div>
+
+      <!-- Dynamisches SVG Schaltbild -->
+      <div class="svg-wrap">
+        <svg viewBox="0 0 780 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: system-ui, sans-serif;">
+          <!-- Verteiler -->
+          <rect x="14" y="45" width="76" height="62" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+          <text x="52" y="72" fill="#94a3b8" font-size="11" text-anchor="middle">Verteiler</text>
+          <text x="52" y="90" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle" id="svg-zvor">Zv 0,50Ω</text>
+          <line x1="90" y1="76" x2="145" y2="76" stroke="#64748b" stroke-width="4" />
+
+          <!-- Schutzeinrichtung -->
+          <rect x="145" y="50" width="96" height="52" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
+          <line x1="160" y1="76" x2="226" y2="76" stroke="#f8fafc" stroke-width="2" />
+          <text x="193" y="37" fill="#94a3b8" font-size="11.5" text-anchor="middle" id="svg-prot-name">Sicherung gL</text>
+          <text x="193" y="122" fill="#38bdf8" font-size="14" font-weight="700" text-anchor="middle" id="svg-in">I_N = 16 A</text>
+
+          <!-- Leitung + Längenmaß -->
+          <line x1="241" y1="76" x2="575" y2="76" stroke="#38bdf8" stroke-width="5" id="svg-line" />
+          <rect x="325" y="54" width="166" height="44" rx="22" fill="#0f172a" stroke="#22c55e" stroke-width="2.5" id="svg-cable-box" />
+          <text x="408" y="37" fill="#94a3b8" font-size="11.5" text-anchor="middle" id="svg-verlege">NYM · B2 · 3 Adern</text>
+          <text x="408" y="81" fill="#f8fafc" font-size="15.5" font-weight="700" text-anchor="middle" id="svg-q">4 mm² Cu</text>
+          <text x="408" y="117" fill="#22c55e" font-size="12" font-weight="700" text-anchor="middle" id="svg-iz">I_Z' = 20,0 A</text>
+
+          <!-- Maßpfeil Länge -->
+          <line x1="245" y1="146" x2="570" y2="146" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+          <polygon points="245,146 253,142 253,150" fill="#94a3b8" />
+          <polygon points="570,146 562,142 562,150" fill="#94a3b8" />
+          <rect x="366" y="134" width="84" height="22" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1" />
+          <text x="408" y="149" fill="#f8fafc" font-size="12.5" font-weight="700" text-anchor="middle" id="svg-len">l = 20 m</text>
+
+          <!-- Verbraucher -->
+          <circle cx="615" cy="76" r="36" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
+          <circle cx="603" cy="68" r="3.5" fill="#f8fafc" />
+          <circle cx="627" cy="68" r="3.5" fill="#f8fafc" />
+          <circle cx="615" cy="88" r="3.5" fill="#f8fafc" />
+          <text x="615" y="28" fill="#94a3b8" font-size="11.5" text-anchor="middle" id="svg-load-name">CEE 5-polig (400 V)</text>
+          <text x="714" y="72" fill="#f59e0b" font-size="14" font-weight="700" text-anchor="middle" id="svg-ib">I_B = 16 A</text>
+          <text x="714" y="92" fill="#94a3b8" font-size="11.5" text-anchor="middle" id="svg-du-mini">&Delta;u = 1,2 %</text>
+        </svg>
+      </div>
+
+      <!-- 3-Säulen-Check -->
+      <div class="tri-grid" id="tri-cards"></div>
+
+      <!-- Maximale Leitungslängen -->
+      <div class="limit-banner" id="limit-banner"></div>
+
+      <!-- Querschnitts-Matrix -->
+      <h2>4. Alle Querschnitte im direkten 3-Kriterien-Check</h2>
+      <div style="overflow-x: auto;">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Querschnitt</th>
+              <th>1. Grundsatz I<sub>B</sub> &le; I<sub>N</sub> &le; I<sub>Z</sub>'</th>
+              <th>2. Spannungsfall (&Delta;u ges.)</th>
+              <th>3. Schleife (Z<sub>S</sub>)</th>
+              <th>l<sub>max</sub> (Spannungsfall)</th>
+              <th>Gesamturteil</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TAB3 = {
+    2: {
+      A2: { "1,5": 15.5, "2,5": 18.5, "4": 25, "6": 32, "10": 43 },
+      B2: { "1,5": 16.5, "2,5": 23.0, "4": 30, "6": 38, "10": 52 },
+      C:  { "1,5": 19.5, "2,5": 27.0, "4": 36, "6": 46, "10": 63 }
+    },
+    3: {
+      A2: { "1,5": 13.0, "2,5": 17.5, "4": 23, "6": 29, "10": 39 },
+      B2: { "1,5": 15.0, "2,5": 20.0, "4": 27, "6": 34, "10": 46 },
+      C:  { "1,5": 17.5, "2,5": 24.0, "4": 32, "6": 41, "10": 57 }
+    }
+  };
+  const F1_MAP = { 20: 1.12, 25: 1.06, 30: 1.00, 35: 0.94, 40: 0.87 };
+  const F2_MAP = { 1: 1.00, 2: 0.80, 3: 0.70, 4: 0.65 };
+  const GG_IA  = { 10: 82, 13: 92, 16: 107, 20: 145, 25: 180 };
+  const SIZES  = [
+    { label: "1,5", num: 1.5 },
+    { label: "2,5", num: 2.5 },
+    { label: "4",   num: 4.0 },
+    { label: "6",   num: 6.0 },
+    { label: "10",  num: 10.0 }
+  ];
+
+  function syncIb(val) {
+    const num = Math.max(1, Math.min(32, parseFloat(val) || 1));
+    document.getElementById('ib-range').value = Math.min(25, num);
+    document.getElementById('ib-num').value = num;
+    update();
+  }
+
+  function syncLen(val) {
+    const num = Math.max(1, Math.min(250, parseFloat(val) || 1));
+    document.getElementById('len-range').value = Math.min(120, num);
+    document.getElementById('len-num').value = num;
+    update();
+  }
+
+  function loadPreset(name, btn) {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    if (name === 'buch') {
+      document.getElementById('in-val').value = "16";
+      document.getElementById('prot').value = "gL";
+      document.getElementById('adern').value = "3";
+      document.getElementById('verlege').value = "B2";
+      document.getElementById('temp').value = "25";
+      document.getElementById('haeuf').value = "3";
+      document.getElementById('duvor').value = "0.5";
+      document.getElementById('zvor').value = "0.50";
+      syncIb(16);
+      syncLen(20);
+    } else if (name === 'b13') {
+      document.getElementById('in-val').value = "13";
+      document.getElementById('prot').value = "B";
+      document.getElementById('adern').value = "2";
+      document.getElementById('verlege').value = "A2";
+      document.getElementById('temp').value = "30";
+      document.getElementById('haeuf').value = "1";
+      document.getElementById('duvor').value = "0.5";
+      document.getElementById('zvor').value = "0.50";
+      syncIb(13);
+      syncLen(14);
+    } else if (name === 'b16') {
+      document.getElementById('in-val').value = "16";
+      document.getElementById('prot').value = "B";
+      document.getElementById('adern').value = "2";
+      document.getElementById('verlege').value = "B2";
+      document.getElementById('temp').value = "30";
+      document.getElementById('haeuf').value = "1";
+      document.getElementById('duvor').value = "0.5";
+      document.getElementById('zvor').value = "0.50";
+      syncIb(16);
+      syncLen(14);
+    }
+  }
+
+  function fmt(n, dec = 1) {
+    return n.toFixed(dec).replace('.', ',');
+  }
+
+  function evaluateSize(sizeObj, p) {
+    const izTab = TAB3[p.adern][p.verlege][sizeObj.label];
+    const izEff = izTab * p.fGes;
+    const okIbIn = p.ib <= p.inVal;
+    const okInIz = p.inVal <= izEff;
+    const okOverload = okIbIn && okInIz;
+
+    const factorU = p.adern === "2" ? 2 : Math.sqrt(3);
+    const uNetz = p.adern === "2" ? 230 : 400;
+    const duCold = (factorU * p.len * p.ib) / (56 * sizeObj.num * uNetz) * 100;
+    const duWarm = duCold * 1.2;
+    const totCold = duCold + p.duVor;
+    const totWarm = duWarm + p.duVor;
+
+    let duStatus = 'ok';
+    if (totCold > 3.0) duStatus = 'bad';
+    else if (totWarm > 3.0) duStatus = 'warn';
+
+    const availDu = Math.max(0, 3.0 - p.duVor);
+    const lMaxDuCold = ((availDu / 100) * uNetz * 56 * sizeObj.num) / (factorU * p.ib);
+    const lMaxDuWarm = lMaxDuCold / 1.2;
+
+    const rLoopCold = (2 * p.len) / (56 * sizeObj.num);
+    const rLoopWarm = rLoopCold * 1.2;
+    const zsCold = p.zVor + rLoopCold;
+    const zsWarm = p.zVor + rLoopWarm;
+    const okZs = zsCold <= p.zsMax23;
+
+    const availR = Math.max(0, p.zsMax23 - p.zVor);
+    const lMaxZs = (availR * 56 * sizeObj.num) / 2;
+
+    const fullOk = okOverload && (duStatus === 'ok') && okZs;
+    const passColdOk = okOverload && (duStatus !== 'bad') && okZs;
+
+    return {
+      ...sizeObj, izTab, izEff, okIbIn, okInIz, okOverload,
+      duCold, duWarm, totCold, totWarm, duStatus,
+      lMaxDuCold, lMaxDuWarm,
+      rLoopCold, rLoopWarm, zsCold, zsWarm, okZs, lMaxZs,
+      fullOk, passColdOk
+    };
+  }
+
+  function update() {
+    const ib = Math.max(1, parseFloat(document.getElementById('ib-num').value) || 1);
+    const inVal = parseFloat(document.getElementById('in-val').value);
+    const prot = document.getElementById('prot').value;
+    const adern = document.getElementById('adern').value;
+    const verlege = document.getElementById('verlege').value;
+    const temp = parseInt(document.getElementById('temp').value, 10);
+    const haeuf = parseInt(document.getElementById('haeuf').value, 10);
+    const len = Math.max(1, parseFloat(document.getElementById('len-num').value) || 1);
+    const duVor = parseFloat(document.getElementById('duvor').value);
+    const zVor = parseFloat(document.getElementById('zvor').value);
+
+    const f1 = F1_MAP[temp];
+    const f2 = F2_MAP[haeuf];
+    const fGes = f1 * f2;
+
+    let ia = 0;
+    if (prot === 'B') ia = 5 * inVal;
+    else if (prot === 'C') ia = 10 * inVal;
+    else ia = GG_IA[inVal];
+
+    const zsMaxTheo = 230 / ia;
+    const zsMax23 = (2 / 3) * zsMaxTheo;
+
+    // Labels aktualisieren
+    document.getElementById('lbl-ib').textContent = `${fmt(ib, ib % 1 === 0 ? 0 : 1)} A`;
+    document.getElementById('lbl-in').textContent = `${inVal} A`;
+    document.getElementById('lbl-prot').textContent = prot === 'gL' ? 'gL / gG' : `Typ ${prot} (${prot}${inVal})`;
+    document.getElementById('lbl-adern').textContent = adern === "2" ? '2 Adern (230 V)' : '3 Adern (400 V)';
+    document.getElementById('lbl-verlege').textContent = verlege;
+    document.getElementById('lbl-temp').textContent = `${temp} °C (×${fmt(f1, 2)})`;
+    document.getElementById('lbl-haeuf').textContent = `${haeuf} ${haeuf === 1 ? 'Leitung' : 'Leitungen'} (×${fmt(f2, 2)})`;
+    document.getElementById('lbl-len').textContent = `${len} m`;
+    document.getElementById('lbl-duvor').textContent = `${fmt(duVor, 1)} %`;
+    document.getElementById('lbl-zvor').textContent = `${fmt(zVor, 2)} Ω`;
+
+    const params = { ib, inVal, prot, adern, verlege, temp, haeuf, len, duVor, zVor, f1, f2, fGes, ia, zsMaxTheo, zsMax23 };
+    const results = SIZES.map(s => evaluateSize(s, params));
+
+    let chosen = results.find(r => r.fullOk)
+      || results.find(r => r.passColdOk)
+      || results.find(r => r.okInIz)
+      || results[results.length - 1];
+
+    // Grundsatz-Banner aktualisieren
+    const pCard = document.getElementById('principle-card');
+    const pBadge = document.getElementById('principle-badge');
+    const op1 = document.getElementById('op-1');
+    const op2 = document.getElementById('op-2');
+    const pSub = document.getElementById('principle-sub');
+
+    document.getElementById('p-ib').textContent = `${fmt(ib, ib % 1 === 0 ? 0 : 1)} A`;
+    document.getElementById('p-in').textContent = `${inVal} A`;
+    document.getElementById('p-iz').textContent = `${fmt(chosen.izEff, 1)} A`;
+
+    op1.textContent = ib < inVal ? '<' : (ib === inVal ? '≤' : '>');
+    op1.className = 'formula-op ' + (chosen.okIbIn ? 'op-ok' : 'op-bad');
+
+    op2.textContent = inVal < chosen.izEff ? '<' : (inVal === chosen.izEff ? '≤' : '>');
+    op2.className = 'formula-op ' + (chosen.okInIz ? 'op-ok' : 'op-bad');
+
+    if (chosen.okOverload) {
+      pCard.classList.remove('bad');
+      pBadge.innerHTML = '<span class="badge ok">Grundsatz erfüllt</span>';
+      pSub.textContent = `Erfüllt für ${chosen.label} mm²: I_B (${fmt(ib, ib % 1 === 0 ? 0 : 1)} A) ${op1.textContent} I_N (${inVal} A) ${op2.textContent} I_Z' (${fmt(chosen.izEff, 1)} A).`;
+    } else if (!chosen.okIbIn) {
+      pCard.classList.add('bad');
+      pBadge.innerHTML = '<span class="badge bad">I_B &gt; I_N verletzt!</span>';
+      pSub.textContent = `Achtung: Der Betriebsstrom (${fmt(ib, 1)} A) ist größer als die Sicherung (${inVal} A) – die Sicherung löst bei Nennbetrieb aus!`;
+    } else {
+      pCard.classList.add('bad');
+      pBadge.innerHTML = '<span class="badge bad">I_N &gt; I_Z\' verletzt!</span>';
+      pSub.textContent = `Achtung: Die Sicherung (${inVal} A) ist größer als die Strombelastbarkeit der Leitung (${fmt(chosen.izEff, 1)} A)!`;
+    }
+
+    // SVG aktualisieren
+    document.getElementById('svg-zvor').textContent = `Zv ${fmt(zVor, 2)} Ω`;
+    document.getElementById('svg-prot-name').textContent = prot === 'gL' ? `Sicherung gL ${inVal}A` : `LS-Schalter ${prot}${inVal}`;
+    document.getElementById('svg-in').textContent = `I_N = ${inVal} A`;
+    document.getElementById('svg-verlege').textContent = `NYM · ${verlege} · ${adern} Adern`;
+    document.getElementById('svg-q').textContent = `${chosen.label} mm² Cu`;
+    document.getElementById('svg-iz').textContent = `I_Z' = ${fmt(chosen.izEff, 1)} A`;
+    document.getElementById('svg-len').textContent = `l = ${len} m`;
+    document.getElementById('svg-load-name').textContent = adern === "3" ? 'CEE 5-polig (400 V)' : 'Steckdose (230 V)';
+    document.getElementById('svg-ib').textContent = `I_B = ${fmt(ib, ib % 1 === 0 ? 0 : 1)} A`;
+    document.getElementById('svg-du-mini').textContent = `Δu ≈ ${fmt(chosen.totCold, 1)}–${fmt(chosen.totWarm, 1)} %`;
+
+    const boxColor = chosen.fullOk ? '#22c55e' : (chosen.passColdOk ? '#f59e0b' : '#ef4444');
+    document.getElementById('svg-cable-box').setAttribute('stroke', boxColor);
+    document.getElementById('svg-line').setAttribute('stroke', boxColor);
+
+    // 3-Säulen-Karten
+    const ovBadge = chosen.okOverload ? '<span class="badge ok">Erfüllt</span>' : '<span class="badge bad">Verletzt!</span>';
+    const duBadge = chosen.duStatus === 'ok'
+      ? '<span class="badge ok">&le; 3,0 %</span>'
+      : chosen.duStatus === 'warn'
+        ? '<span class="badge warn">Warm &gt; 3 %</span>'
+        : '<span class="badge bad">&gt; 3,0 %</span>';
+    const zsBadge = chosen.okZs ? '<span class="badge ok">Erfüllt</span>' : '<span class="badge bad">Zu hoch!</span>';
+
+    document.getElementById('tri-cards').innerHTML = `
+      <div class="check-card ${chosen.okOverload ? '' : 'bad'}">
+        <div class="check-head"><span>1. Überlast (I<sub>B</sub> &le; I<sub>N</sub> &le; I<sub>Z</sub>')</span>${ovBadge}</div>
+        <div class="check-main">I<sub>Z</sub>' = ${fmt(chosen.izEff, 1)} A</div>
+        <div class="check-sub">
+          Tabellenwert (${chosen.label} mm²): ${chosen.izTab} A<br>
+          Faktoren: ${fmt(f1, 2)} &times; ${fmt(f2, 2)} = ${fmt(fGes, 3)}<br>
+          Prüfung: ${fmt(ib, ib % 1 === 0 ? 0 : 1)} &le; ${inVal} &le; ${fmt(chosen.izEff, 1)} A
+        </div>
+      </div>
+
+      <div class="check-card ${chosen.duStatus === 'ok' ? '' : chosen.duStatus}">
+        <div class="check-head"><span>2. Spannungsfall (${len} m)</span>${duBadge}</div>
+        <div class="check-main">${fmt(chosen.duCold, 2)} % <span style="font-size:0.8rem;color:var(--muted)">(warm ${fmt(chosen.duWarm, 2)} %)</span></div>
+        <div class="check-sub">
+          Inkl. Steigleitung (+${fmt(duVor, 1)} %):<br>
+          <strong>${fmt(chosen.totCold, 2)} %</strong> kalt / <strong>${fmt(chosen.totWarm, 2)} %</strong> warm<br>
+          Normgrenze DIN 18015-1: max. 3,00 %
+        </div>
+      </div>
+
+      <div class="check-card ${chosen.okZs ? '' : 'bad'}">
+        <div class="check-head"><span>3. Kurzschluss / Schleife</span>${zsBadge}</div>
+        <div class="check-main">Z<sub>S</sub> = ${fmt(chosen.zsCold, 2)} &Omega;</div>
+        <div class="check-sub">
+          Leitung R<sub>L</sub>: ${fmt(chosen.rLoopCold, 2)} &Omega; (warm ${fmt(chosen.rLoopWarm, 2)} &Omega;)<br>
+          Grenze (2/3-Methode): &le; <strong>${fmt(zsMax23, 2)} &Omega;</strong><br>
+          Auslösestrom I<sub>a</sub> = ${ia} A (t &le; 0,4 s)
+        </div>
+      </div>
+    `;
+
+    // Max-Längen-Banner
+    const minLMax = Math.min(chosen.lMaxDuWarm, chosen.lMaxZs);
+    const limiter = chosen.lMaxDuWarm < chosen.lMaxZs ? 'Spannungsfall (warm)' : 'Schleifenimpedanz';
+    document.getElementById('limit-banner').innerHTML = `
+      <div>
+        <strong>Maximale Leitungslänge für ${chosen.label} mm²:</strong>
+        Spannungsfall &le; ${fmt(chosen.lMaxDuWarm, 0)} m (warm) / ${fmt(chosen.lMaxDuCold, 0)} m (kalt) &nbsp;|&nbsp;
+        Kurzschlussschutz &le; ${fmt(chosen.lMaxZs, 0)} m
+      </div>
+      <div>
+        <span class="badge ${len <= minLMax ? 'ok' : (len <= chosen.lMaxDuCold && len <= chosen.lMaxZs ? 'warn' : 'bad')}">
+          Limitierend: ${limiter} (${fmt(minLMax, 0)} m)
+        </span>
+      </div>
+    `;
+
+    // Matrix-Tabelle
+    let rowsHtml = '';
+    for (const r of results) {
+      const isChosen = r.label === chosen.label;
+      const b1 = r.okOverload
+        ? `<span class="badge ok">${fmt(r.izEff, 1)} A</span>`
+        : `<span class="badge bad">${fmt(r.izEff, 1)} A</span>`;
+      const b2 = r.duStatus === 'ok'
+        ? `<span class="badge ok">${fmt(r.totCold, 2)}–${fmt(r.totWarm, 2)} %</span>`
+        : r.duStatus === 'warn'
+          ? `<span class="badge warn">${fmt(r.totCold, 2)}–${fmt(r.totWarm, 2)} %</span>`
+          : `<span class="badge bad">${fmt(r.totCold, 2)}–${fmt(r.totWarm, 2)} %</span>`;
+      const b3 = r.okZs ? `<span class="badge ok">${fmt(r.zsCold, 2)} &Omega;</span>` : `<span class="badge bad">${fmt(r.zsCold, 2)} &Omega;</span>`;
+
+      let verdict = '';
+      if (isChosen && r.fullOk) verdict = `<span class="badge chosen">Empfohlen</span>`;
+      else if (isChosen && r.passColdOk) verdict = `<span class="badge warn">Grenzfall (warm!)</span>`;
+      else if (r.fullOk) verdict = `<span class="badge ok">Zulässig</span>`;
+      else if (r.passColdOk) verdict = `<span class="badge warn">Kalt OK / Warm knapp</span>`;
+      else verdict = `<span class="badge bad">Unzulässig</span>`;
+
+      rowsHtml += `
+        <tr class="${isChosen ? 'selected-row' : ''}">
+          <td><strong>${r.label} mm²</strong></td>
+          <td>${b1}</td>
+          <td>${b2}</td>
+          <td>${b3}</td>
+          <td>${fmt(r.lMaxDuWarm, 0)} m <span style="color:var(--muted);font-size:0.78rem">(kalt ${fmt(r.lMaxDuCold, 0)} m)</span></td>
+          <td>${verdict}</td>
+        </tr>
+      `;
+    }
+    document.getElementById('matrix-body').innerHTML = rowsHtml;
+  }
+
+  update();
+</script>
+</body>
+</html>
